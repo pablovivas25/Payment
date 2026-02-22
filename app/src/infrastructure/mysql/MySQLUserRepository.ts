@@ -9,7 +9,7 @@ export class MySQLUserRepository implements UserRepository{
     constructor(private connection:any){}
     async create(user:User):Promise<User>{
         const [result]:any =await this.connection.execute(
-            "INSERT INTO user(email,balance,created_at) VALUES (?,?,NOW())",
+            "INSERT INTO user(email,balance,createdAt) VALUES (?,?,NOW())",
             [user.email,user.balance]
         );
         return new User(result.insertId,user.email,user.balance);
@@ -24,7 +24,7 @@ export class MySQLUserRepository implements UserRepository{
             return null;
         }
         const [row]=rows;
-        return new User(row.id,row.email,row.balance);
+        return new User(row.id,row.email,Number(row.balance));
     }
 
     async updateBalance(userId:number,amount:number):Promise<void>{

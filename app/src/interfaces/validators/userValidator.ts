@@ -9,3 +9,9 @@ export const createUserValidator = [
       .isFloat({ min: 0 })
       .withMessage('Balance must be a non-negative number'),
 ];
+
+export const updateBalanceValidator = [
+   body('amount')
+      .isFloat({ min: 0 })
+      .withMessage('Amount must be a non-negative number'),
+];

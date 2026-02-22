@@ -1,9 +1,6 @@
-import { User } from "../../domain/entities/User.js";
+
 import {Transaction} from "../../domain/entities/Transaction.js";
-import {TransactionStatus} from "../../domain/entities/TransactionStatus.js";
 import {TransactionStatusEnum} from "../../domain/enums/TransactionStatusEnum.js";
-import {TransactionRepository} from "../../domain/repositories/TransactionRepository.js";
-import {UserRepository} from "../../domain/repositories/UserRepository.js";
 import { UnitOfWork } from "../interfaces/UnitOfWork.js";
 
 
@@ -40,10 +37,10 @@ export class TransferMoneyUseCase{
             const transaction=new Transaction(null,fromUserId,toUserId,amount,TransactionStatusEnum.PENDING,new Date());
 
             const createTx= await this.unitOfWork.transactionRepository.create(transaction);
-
         
             fromUser.debit(amount);
             toUser.credit(amount);
+        
             await this.unitOfWork.userRepository.updateBalance(fromUserId,fromUser.balance);
             await this.unitOfWork.userRepository.updateBalance(toUserId,toUser.balance);
             await this.unitOfWork.transactionRepository.update(createTx.id!,TransactionStatusEnum.COMPLETED);
